@@ -1142,11 +1142,20 @@ const ageNames = {
 const grid = document.getElementById("vehicleGrid");
 const detail = document.getElementById("vehicleDetail");
 // REGO 長者購物清單
-const shoppingStorageKey = "regoShoppingList";
-let shoppingItems = JSON.parse(
-  localStorage.getItem(shoppingStorageKey) || "[]"
-);
+cconst shoppingStorageKey = "regoShoppingList";
+let shoppingItems = [];
 
+try {
+  shoppingItems = JSON.parse(
+    localStorage.getItem(shoppingStorageKey) || "[]"
+  );
+
+  if (!Array.isArray(shoppingItems)) {
+    shoppingItems = [];
+  }
+} catch (error) {
+  shoppingItems = [];
+}
 function saveShoppingItems() {
   localStorage.setItem(
     shoppingStorageKey,
