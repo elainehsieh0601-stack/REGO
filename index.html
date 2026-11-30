@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -159,6 +158,7 @@ section {
   text-decoration: none;
   border-radius: 5px;
   font-weight: 700;
+  cursor: pointer;
 }
 
 .hero-button:hover {
@@ -323,8 +323,15 @@ section {
 .vehicle-card:hover,
 .vehicle-card.active {
   transform: translateY(-5px);
-  
+  border-color: var(--orange);
+  box-shadow: 0 12px 28px #263B4615;
+}
+
 /* REGO 長者購物清單 */
+.shopping-list-panel[hidden] {
+  display: none !important;
+}
+
 .shopping-list-panel {
   margin-top: 30px;
   padding: 25px;
@@ -431,8 +438,117 @@ section {
   }
 }
 
-  border-color: var(--orange);
-  box-shadow: 0 12px 28px #263B4615;
+/* 購物清單快速選取介面 */
+.rego-shopping h2 {
+  font-size: 25px;
+  margin-bottom: 6px;
+}
+
+.rego-shopping > p {
+  color: #667780;
+  margin-bottom: 16px;
+}
+
+.quick-products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.quick-products button {
+  min-height: 82px;
+  border: 1px solid #e1e8eb;
+  border-radius: 8px;
+  background: white;
+  color: var(--dark);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quick-products button:hover {
+  border-color: var(--blue);
+}
+
+.shopping-input {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.shopping-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #d9e1e5;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.shopping-input button,
+.voice-button {
+  border: 0;
+  border-radius: 5px;
+  padding: 11px 16px;
+  background: var(--blue);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.voice-button {
+  margin: 8px 0;
+}
+
+#voiceStatus {
+  margin: 8px 0 18px;
+  color: #667780;
+}
+
+#shoppingItems {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+#shoppingItems .shopping-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  background: white;
+  border: 1px solid #e8edef;
+  border-radius: 8px;
+}
+
+#shoppingItems .shopping-item input {
+  width: 21px;
+  height: 21px;
+}
+
+#shoppingItems .shopping-item span {
+  flex: 1;
+}
+
+#shoppingItems .shopping-item button {
+  border: 0;
+  border-radius: 5px;
+  padding: 8px 12px;
+  background: #FCE9E9;
+  color: #B83B3B;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .quick-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shopping-input {
+    flex-direction: column;
+  }
 }
 
 .vehicle-visual {
@@ -542,9 +658,7 @@ section {
   color: #718087;
 }
 
-
-
-/* 新增智慧功能互動區：沿用原本 REGO 配色與卡片風格 */
+/* 智慧功能互動區 */
 .feature-action {
   display: inline-block;
   margin-top: 16px;
@@ -556,7 +670,8 @@ section {
   font-weight: 700;
   cursor: pointer;
 }
-.smart-link {ˇ
+
+.smart-link {
   display: block;
   color: inherit;
   text-decoration: none;
@@ -568,7 +683,11 @@ section {
   transform: translateY(-5px);
   box-shadow: 0 12px 28px #263B4620;
 }
-.feature-action:hover { background: var(--dark); }
+
+.feature-action:hover {
+  background: var(--dark);
+}
+
 .feature-panel {
   display: none;
   margin-top: 24px;
@@ -577,15 +696,27 @@ section {
   border-radius: 12px;
   background: white;
 }
-.feature-panel.show { display: block; }
-.feature-panel h3 { margin-bottom: 12px; font-size: 25px; }
-.feature-panel p { color: #667780; }
+
+.feature-panel.show {
+  display: block;
+}
+
+.feature-panel h3 {
+  margin-bottom: 12px;
+  font-size: 25px;
+}
+
+.feature-panel p {
+  color: #667780;
+}
+
 .feature-controls {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin: 16px 0;
 }
+
 .feature-controls input {
   flex: 1 1 220px;
   min-width: 0;
@@ -594,7 +725,9 @@ section {
   border-radius: 5px;
   font: inherit;
 }
-.feature-controls button, .story-item {
+
+.feature-controls button,
+.story-item {
   border: 0;
   border-radius: 5px;
   padding: 11px 16px;
@@ -604,38 +737,83 @@ section {
   font-weight: 700;
   cursor: pointer;
 }
-.feature-controls button.secondary { background: #eaf0f3; color: var(--dark); }
-.map-frame, .spotify-frame {
+
+.feature-controls button.secondary {
+  background: #eaf0f3;
+  color: var(--dark);
+}
+
+.map-frame,
+.spotify-frame {
   width: 100%;
   min-height: 340px;
   border: 0;
   border-radius: 8px;
   background: var(--light);
 }
-.spotify-frame { min-height: 180px; }
-.story-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
-.story-item { min-height: 90px; text-align: left; background: var(--light); color: var(--dark); border: 1px solid #e8edef; }
-.story-item:hover { border-color: var(--orange); }
-.story-item span { display: block; font-size: 12px; font-weight: 400; color: #718087; margin-top: 5px; }
-.story-status { margin-top: 14px; font-weight: 700; color: var(--blue); }
-.smart-card { transition: transform .25s, box-shadow .25s; }
-.smart-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px #263B4612; }
-#activityLog li { margin: 7px 0; }
-  .smart-link {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-  cursor: pointer;
+
+.spotify-frame {
+  min-height: 180px;
 }
 
-.smart-link:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 28px #263B4615;
+.story-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
 }
+
+.story-item {
+  min-height: 90px;
+  text-align: left;
+  background: var(--light);
+  color: var(--dark);
+  border: 1px solid #e8edef;
+}
+
+.story-item:hover {
+  border-color: var(--orange);
+}
+
+.story-item span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #718087;
+  margin-top: 5px;
+}
+
+.story-status {
+  margin-top: 14px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.smart-card {
+  transition: transform .25s, box-shadow .25s;
+}
+
+.smart-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px #263B4612;
+}
+
+#activityLog li {
+  margin: 7px 0;
+}
+
 @media (max-width: 700px) {
-  .story-list { grid-template-columns: 1fr; }
-  .feature-panel { padding: 20px; }
-  .map-frame { min-height: 280px; }
+  .story-list {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-panel {
+    padding: 20px;
+  }
+
+  .map-frame {
+    min-height: 280px;
+  }
 }
 
 /* 頁尾 */
@@ -759,7 +937,6 @@ footer p {
 }
 </style>
 </head>
-
 <body>
 
 <!-- 導覽列 -->
@@ -792,7 +969,7 @@ footer p {
       轉換成不同生活階段所需要的載具。
       讓移動方式隨著生活需求改變。
     </p>
-    <a href="#vehicles" class="hero-button">
+    <a href="#vehicles" class="hero-button" id="exploreRego">
       EXPLORE REGO →
     </a>
   </div>
@@ -872,37 +1049,39 @@ footer p {
       <h3 id="detailName"></h3>
       <p id="detailDesc"></p>
       <div class="detail-features" id="detailFeatures"></div>
-    
-    <div class="id="shoppingListPanel"" id="shoppingListPanel" hidden>
-  <div class="rego-shopping">
-    <h2>🛒 我的購物清單</h2>
-    <p>點選商品即可快速加入</p>
 
-    <div class="quick-products">
-      <button onclick="addProduct('青菜')">🥬<br>青菜</button>
-      <button onclick="addProduct('紅蘿蔔')">🥕<br>紅蘿蔔</button>
-      <button onclick="addProduct('番茄')">🍅<br>番茄</button>
-      <button onclick="addProduct('雞蛋')">🥚<br>雞蛋</button>
-      <button onclick="addProduct('牛奶')">🥛<br>牛奶</button>
-      <button onclick="addProduct('蘋果')">🍎<br>蘋果</button>
-      <button onclick="addProduct('香蕉')">🍌<br>香蕉</button>
-      <button onclick="addProduct('衛生紙')">🧻<br>衛生紙</button>
+      <!-- 長者買菜推車專屬購物清單 -->
+      <div class="shopping-list-panel" id="shoppingListPanel" hidden>
+        <div class="rego-shopping">
+          <h2>🛒 我的購物清單</h2>
+          <p>點選商品即可快速加入</p>
+
+          <div class="quick-products">
+            <button type="button" onclick="addProduct('青菜')">🥬<br>青菜</button>
+            <button type="button" onclick="addProduct('紅蘿蔔')">🥕<br>紅蘿蔔</button>
+            <button type="button" onclick="addProduct('番茄')">🍅<br>番茄</button>
+            <button type="button" onclick="addProduct('雞蛋')">🥚<br>雞蛋</button>
+            <button type="button" onclick="addProduct('牛奶')">🥛<br>牛奶</button>
+            <button type="button" onclick="addProduct('蘋果')">🍎<br>蘋果</button>
+            <button type="button" onclick="addProduct('香蕉')">🍌<br>香蕉</button>
+            <button type="button" onclick="addProduct('衛生紙')">🧻<br>衛生紙</button>
+          </div>
+
+          <div class="shopping-input">
+            <input id="newProduct" type="text" placeholder="輸入商品名稱">
+            <button type="button" onclick="addManualProduct()">＋ 新增</button>
+          </div>
+
+          <button class="voice-button" type="button" onclick="startVoice()">
+            🎤 語音新增商品
+          </button>
+
+          <p id="voiceStatus">點擊麥克風開始說話</p>
+          <h3>採買清單</h3>
+          <div id="shoppingItems"></div>
+        </div>
+      </div>
     </div>
-
-    <div class="shopping-input">
-      <input id="newProduct" placeholder="輸入商品名稱">
-      <button onclick="addManualProduct()">＋ 新增</button>
-    </div>
-
-    <button class="voice-button" onclick="startVoice()">
-      🎤 語音新增商品
-    </button>
-
-    <p id="voiceStatus">點擊麥克風開始說話</p>
-    <h3>採買清單</h3>
-    <div id="shoppingItems"></div>
-  </div>
-</div>
   </div>
 </section>
 
@@ -916,22 +1095,26 @@ footer p {
   </p>
 
   <div class="smart-grid">
+
     <!-- 定位導航 -->
-<a class="smart-card smart-link"
-   href="https://www.google.com/maps">
-  <div class="smart-icon">📍</div>
-  <h3>定位導航</h3>
-  <p>透過 Google Maps 定位與導航，掌握移動方向。</p>
-<span class="feature-action">開啟 Google Maps</span>
-</a>
-<!-- 音樂娛樂 -->
-<a class="smart-card smart-link"
-   href="https://open.spotify.com/">
-  <div class="smart-icon">🎵</div>
-  <h3>音樂娛樂</h3>
-  <p>連接 Spotify，享受喜愛的音樂。</p>
-  <span class="feature-action">開啟 Spotify</span>
-</a>
+    <a class="smart-card smart-link"
+       href="https://www.google.com/maps"
+       target="_blank" rel="noopener">
+      <div class="smart-icon">📍</div>
+      <h3>定位導航</h3>
+      <p>透過 Google Maps 定位與導航，掌握移動方向。</p>
+      <span class="feature-action">開啟 Google Maps</span>
+    </a>
+
+    <!-- 音樂娛樂 -->
+    <a class="smart-card smart-link"
+       href="https://open.spotify.com/"
+       target="_blank" rel="noopener">
+      <div class="smart-icon">🎵</div>
+      <h3>音樂娛樂</h3>
+      <p>連接 Spotify，享受喜愛的音樂。</p>
+      <span class="feature-action">開啟 Spotify</span>
+    </a>
 
     <div class="smart-card">
       <div class="smart-icon">📖</div>
@@ -967,9 +1150,10 @@ footer p {
       <p>調整 REGO 網頁的基本顯示設定。</p>
       <button class="feature-action" type="button" onclick="showFeature('settingsPanel')">開啟設定</button>
     </div>
+
   </div>
 
-  <!-- Google Maps：地圖內嵌於 REGO -->
+  <!-- Google Maps -->
   <div class="feature-panel" id="mapPanel">
     <h3>Google Maps 導航</h3>
     <p>輸入目的地即可在 REGO 中查看地圖；也可以允許定位來查看目前位置。</p>
@@ -982,7 +1166,7 @@ footer p {
     <iframe class="map-frame" id="googleMapFrame" title="Google Maps 地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Taipei&output=embed"></iframe>
   </div>
 
-  <!-- Spotify：貼上分享連結即可載入官方播放器 -->
+  <!-- Spotify -->
   <div class="feature-panel" id="spotifyPanel">
     <h3>Spotify 音樂</h3>
     <p>貼上 Spotify 歌曲、專輯或播放清單的分享連結，即可在 REGO 中播放。部分播放功能可能需要 Spotify 帳戶或 Premium。</p>
@@ -994,7 +1178,7 @@ footer p {
     <iframe class="spotify-frame" id="spotifyFrame" title="Spotify 播放器" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" src="about:blank"></iframe>
   </div>
 
-  <!-- 兒童故事：點選故事後直接語音播放 -->
+  <!-- 兒童故事 -->
   <div class="feature-panel" id="storyPanel">
     <h3>兒童故事</h3>
     <p>選擇一個故事，直接開始語音朗讀。</p>
@@ -1011,16 +1195,17 @@ footer p {
     <div class="story-status" id="storyStatus" aria-live="polite">尚未播放故事</div>
   </div>
 
-
-  <!-- 活動紀錄：此網頁先記錄本次瀏覽器工作階段的操作 -->
+  <!-- 活動紀錄 -->
   <div class="feature-panel" id="activityPanel">
     <h3>活動紀錄</h3>
     <p>這裡會顯示你在目前這次開啟 REGO 網頁後的操作紀錄。</p>
-    <ul id="activityLog" style="margin:16px 0 16px 22px; color:#667780;"><li>尚無操作紀錄</li></ul>
+    <ul id="activityLog" style="margin:16px 0 16px 22px; color:#667780;">
+      <li>尚無操作紀錄</li>
+    </ul>
     <button class="feature-action" type="button" onclick="clearActivityLog()">清除紀錄</button>
   </div>
 
-  <!-- 互動遊戲：簡單的 REGO 知識問答 -->
+  <!-- 互動遊戲 -->
   <div class="feature-panel" id="gamePanel">
     <h3>REGO 小挑戰</h3>
     <p id="gameQuestion">REGO 的設計核心是什麼？</p>
@@ -1032,17 +1217,20 @@ footer p {
     <button class="feature-action" type="button" onclick="resetGame()">再玩一次</button>
   </div>
 
-  <!-- Apple Watch：展示連動規劃；真正同步需原生 App -->
+  <!-- Apple Watch -->
   <div class="feature-panel" id="watchPanel">
     <h3>Apple Watch 連動</h3>
     <p>REGO 預計透過 iPhone App 與 Apple Watch 同步。手錶可規劃快速查看導航方向、控制音樂及接收提醒。</p>
     <div class="detail-features">
-      <span>快速查看導航</span><span>音樂播放控制</span><span>活動資訊</span><span>通知提醒</span>
+      <span>快速查看導航</span>
+      <span>音樂播放控制</span>
+      <span>活動資訊</span>
+      <span>通知提醒</span>
     </div>
     <p style="margin-top:16px;">目前這個版本是網站展示介面，尚未連接實際 Apple Watch。正式連動需要另外開發 iPhone 與 watchOS App。</p>
   </div>
 
-  <!-- 個人設定：提供網頁顯示選項 -->
+  <!-- 個人設定 -->
   <div class="feature-panel" id="settingsPanel">
     <h3>個人設定</h3>
     <p>調整此網頁的閱讀顯示方式。</p>
@@ -1057,14 +1245,14 @@ footer p {
 
 </main>
 
-<!-- 頁尾 -->
 <footer>
   <strong>REGO</strong>
   <p>ONE FRAME. EIGHT FORMS.</p>
   <p>智慧移動 · 自由生活</p>
 </footer>
-
 <script>
+/* REGO 互動程式：年齡分類、載具詳細資料、長者購物清單 */
+
 const vehicles = [
   {
     id: "01",
@@ -1141,8 +1329,9 @@ const ageNames = {
 
 const grid = document.getElementById("vehicleGrid");
 const detail = document.getElementById("vehicleDetail");
-// REGO 長者購物清單
-cconst shoppingStorageKey = "regoShoppingList";
+
+/* 長者購物清單 */
+const shoppingStorageKey = "regoShoppingList";
 let shoppingItems = [];
 
 try {
@@ -1156,22 +1345,30 @@ try {
 } catch (error) {
   shoppingItems = [];
 }
+
 function saveShoppingItems() {
-  localStorage.setItem(
-    shoppingStorageKey,
-    JSON.stringify(shoppingItems)
-  );
+  try {
+    localStorage.setItem(
+      shoppingStorageKey,
+      JSON.stringify(shoppingItems)
+    );
+  } catch (error) {
+    console.warn("無法儲存購物清單", error);
+  }
 }
 
 function addProduct(name) {
-  if (shoppingItems.some(item => item.name === name)) {
-    alert(name + " 已經在購物清單裡了！");
+  const cleanName = String(name).trim();
+  if (!cleanName) return;
+
+  if (shoppingItems.some(item => item.name === cleanName)) {
+    alert(cleanName + " 已經在購物清單裡了！");
     return;
   }
 
   shoppingItems.push({
     id: Date.now() + Math.random(),
-    name: name,
+    name: cleanName,
     done: false
   });
 
@@ -1204,7 +1401,8 @@ function renderShoppingItems() {
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
-    checkbox.checked = item.done;
+    checkbox.checked = Boolean(item.done);
+    checkbox.setAttribute("aria-label", "標記已購買");
 
     checkbox.addEventListener("change", () => {
       item.done = checkbox.checked;
@@ -1221,20 +1419,23 @@ function renderShoppingItems() {
     }
 
     const remove = document.createElement("button");
+    remove.type = "button";
     remove.textContent = "刪除";
-    remove.onclick = () => {
+
+    remove.addEventListener("click", () => {
       shoppingItems = shoppingItems.filter(
         product => product.id !== item.id
       );
       saveShoppingItems();
       renderShoppingItems();
-    };
+    });
 
     row.append(checkbox, name, remove);
     list.appendChild(row);
   });
 }
 
+/* 語音新增商品 */
 function startVoice() {
   const SpeechRecognition =
     window.SpeechRecognition ||
@@ -1243,7 +1444,8 @@ function startVoice() {
   const status = document.getElementById("voiceStatus");
 
   if (!SpeechRecognition) {
-    status.textContent = "目前瀏覽器不支援語音輸入，請使用手動新增。";
+    status.textContent =
+      "目前瀏覽器不支援語音輸入，請使用手動新增。";
     return;
   }
 
@@ -1267,7 +1469,21 @@ function startVoice() {
   recognition.start();
 }
 
-renderShoppingItems();
+/* 首頁探索按鈕：直接捲動到載具探索區 */
+const exploreButton = document.getElementById("exploreRego");
+
+if (exploreButton) {
+  exploreButton.addEventListener("click", event => {
+    event.preventDefault();
+
+    document.getElementById("vehicles").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+}
+
+/* 年齡分類按鈕 */
 document.querySelectorAll(".age-card").forEach(button => {
   button.addEventListener("click", () => {
     const age = button.dataset.age;
@@ -1299,9 +1515,17 @@ document.querySelectorAll(".age-card").forEach(button => {
 
     detail.classList.remove("show");
 
+    const shoppingPanel =
+      document.getElementById("shoppingListPanel");
+    shoppingPanel.hidden = true;
+
     grid.querySelectorAll(".vehicle-card").forEach(card => {
       card.addEventListener("click", () => {
-        const item = vehicles.find(v => v.id === card.dataset.id);
+        const item = vehicles.find(
+          vehicle => vehicle.id === card.dataset.id
+        );
+
+        if (!item) return;
 
         grid.querySelectorAll(".vehicle-card").forEach(c => {
           c.classList.remove("active");
@@ -1321,13 +1545,19 @@ document.querySelectorAll(".age-card").forEach(button => {
           ).join("");
 
         detail.classList.add("show");
-      const shoppingPanel = document.getElementById("shoppingListPanel");
 
-shoppingPanel.hidden = item.id !== "07";
+        /* 只有買菜推車顯示購物清單 */
+        shoppingPanel.hidden = item.id !== "07";
 
-if (item.id === "07") {
-  renderShoppingList();
-}
+        if (item.id === "07") {
+          renderShoppingItems();
+        }
+
+        detail.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest"
+        });
+      });
     });
 
     document.getElementById("vehicleArea").scrollIntoView({
@@ -1337,146 +1567,314 @@ if (item.id === "07") {
   });
 });
 
-
-// 智慧功能面板：一次只顯示目前選取的功能
+/* 智慧功能面板：一次只顯示目前選取的功能 */
 const activityEntries = [];
+
 function addActivity(message) {
-  const time = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
-  activityEntries.unshift(time + '　' + message);
+  const time = new Date().toLocaleTimeString("zh-TW", {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+
+  activityEntries.unshift(time + "　" + message);
   renderActivityLog();
 }
+
 function renderActivityLog() {
-  const list = document.getElementById('activityLog');
+  const list = document.getElementById("activityLog");
   if (!list) return;
+
   list.innerHTML = activityEntries.length
-    ? activityEntries.map(entry => `<li>${entry}</li>`).join('')
-    : '<li>尚無操作紀錄</li>';
+    ? activityEntries.map(entry => `<li>${entry}</li>`).join("")
+    : "<li>尚無操作紀錄</li>";
 }
+
 function clearActivityLog() {
   activityEntries.length = 0;
   renderActivityLog();
 }
+
 function showFeature(id) {
-  document.querySelectorAll('.feature-panel').forEach(panel => panel.classList.remove('show'));
+  document.querySelectorAll(".feature-panel").forEach(panel => {
+    panel.classList.remove("show");
+  });
+
   const panel = document.getElementById(id);
+
   if (panel) {
-    panel.classList.add('show');
-    const labels = { mapPanel: '開啟定位導航', spotifyPanel: '開啟音樂娛樂', storyPanel: '開啟兒童故事', activityPanel: '查看活動紀錄', gamePanel: '開啟互動遊戲', watchPanel: '查看手錶連動', settingsPanel: '開啟個人設定' };
-    addActivity(labels[id] || '開啟功能');
-    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    panel.classList.add("show");
+
+    const labels = {
+      mapPanel: "開啟定位導航",
+      spotifyPanel: "開啟音樂娛樂",
+      storyPanel: "開啟兒童故事",
+      activityPanel: "查看活動紀錄",
+      gamePanel: "開啟互動遊戲",
+      watchPanel: "查看手錶連動",
+      settingsPanel: "開啟個人設定"
+    };
+
+    addActivity(labels[id] || "開啟功能");
+
+    panel.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
   }
 }
-
+  /* Google Maps */
 function searchMapDestination() {
-  const destination = document.getElementById('mapDestination').value.trim();
-  if (!destination) { alert('請先輸入目的地'); return; }
-  document.getElementById('googleMapFrame').src = 'https://www.google.com/maps?q=' + encodeURIComponent(destination) + '&output=embed';
-  addActivity('搜尋地點：' + destination);
+  const destination =
+    document.getElementById("mapDestination").value.trim();
+
+  if (!destination) {
+    alert("請先輸入目的地");
+    return;
+  }
+
+  document.getElementById("googleMapFrame").src =
+    "https://www.google.com/maps?q=" +
+    encodeURIComponent(destination) +
+    "&output=embed";
+
+  addActivity("搜尋地點：" + destination);
 }
 
 let currentMapLocation = null;
+
 function locateOnMap() {
-  if (!navigator.geolocation) { alert('此瀏覽器不支援定位功能'); return; }
-  navigator.geolocation.getCurrentPosition(position => {
-    currentMapLocation = { lat: position.coords.latitude, lng: position.coords.longitude };
-    document.getElementById('googleMapFrame').src = 'https://www.google.com/maps?q=' + currentMapLocation.lat + ',' + currentMapLocation.lng + '&z=16&output=embed';
-    addActivity('取得目前位置');
-  }, () => alert('無法取得定位，請確認已允許 REGO 使用位置資訊。'), { enableHighAccuracy: true, timeout: 10000 });
+  if (!navigator.geolocation) {
+    alert("此瀏覽器不支援定位功能");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      currentMapLocation = {
+        lat: position.coords.latitude,
+        lng: position.coords.longitude
+      };
+
+      document.getElementById("googleMapFrame").src =
+        "https://www.google.com/maps?q=" +
+        currentMapLocation.lat + "," +
+        currentMapLocation.lng +
+        "&z=16&output=embed";
+
+      addActivity("取得目前位置");
+    },
+    () => {
+      alert("無法取得定位，請確認已允許 REGO 使用位置資訊。");
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 10000
+    }
+  );
 }
 
 function openGoogleDirections() {
-  const destination = document.getElementById('mapDestination').value.trim();
-  if (!destination) { alert('請先輸入目的地'); return; }
-  const origin = currentMapLocation ? currentMapLocation.lat + ',' + currentMapLocation.lng : '';
-  const url = 'https://www.google.com/maps/dir/?api=1' + (origin ? '&origin=' + encodeURIComponent(origin) : '') + '&destination=' + encodeURIComponent(destination);
-  window.open(url, '_blank', 'noopener');
-  addActivity('開啟 Google Maps 路線導航：' + destination);
+  const destination =
+    document.getElementById("mapDestination").value.trim();
+
+  if (!destination) {
+    alert("請先輸入目的地");
+    return;
+  }
+
+  const origin = currentMapLocation
+    ? currentMapLocation.lat + "," + currentMapLocation.lng
+    : "";
+
+  const url =
+    "https://www.google.com/maps/dir/?api=1" +
+    (origin ? "&origin=" + encodeURIComponent(origin) : "") +
+    "&destination=" + encodeURIComponent(destination);
+
+  window.open(url, "_blank", "noopener");
+  addActivity("開啟 Google Maps 路線導航：" + destination);
 }
 
+/* Spotify */
 function spotifyEmbedUrl(raw) {
   try {
     const url = new URL(raw);
-    if (!['open.spotify.com', 'spotify.link'].includes(url.hostname)) return null;
-    if (url.hostname === 'spotify.link') return null;
-    const parts = url.pathname.split('/').filter(Boolean);
-    const typeIndex = parts.findIndex(part => ['track', 'album', 'playlist', 'episode', 'show'].includes(part));
-    if (typeIndex < 0 || !parts[typeIndex + 1]) return null;
-    return 'https://open.spotify.com/embed/' + parts[typeIndex] + '/' + parts[typeIndex + 1];
-  } catch { return null; }
-}
-function loadSpotify() {
-  const raw = document.getElementById('spotifyLink').value.trim();
-  const embed = spotifyEmbedUrl(raw);
-  if (!embed) { alert('請貼上 open.spotify.com 的歌曲、專輯或播放清單分享連結。'); return; }
-  document.getElementById('spotifyFrame').src = embed;
-  addActivity('載入 Spotify 播放器');
-}
-function openSpotify() {
-  const raw = document.getElementById('spotifyLink').value.trim();
-  if (raw && /^https:\/\/(open\.spotify\.com|spotify\.link)\//.test(raw)) window.open(raw, '_blank', 'noopener');
-  else window.open('https://open.spotify.com/', '_blank', 'noopener');
+
+    if (!["open.spotify.com", "spotify.link"].includes(url.hostname)) {
+      return null;
+    }
+
+    if (url.hostname === "spotify.link") {
+      return null;
+    }
+
+    const parts = url.pathname.split("/").filter(Boolean);
+
+    const typeIndex = parts.findIndex(part =>
+      ["track", "album", "playlist", "episode", "show"].includes(part)
+    );
+
+    if (typeIndex < 0 || !parts[typeIndex + 1]) {
+      return null;
+    }
+
+    return (
+      "https://open.spotify.com/embed/" +
+      parts[typeIndex] + "/" +
+      parts[typeIndex + 1]
+    );
+  } catch {
+    return null;
+  }
 }
 
-// 內建原創短篇故事，使用瀏覽器語音朗讀，不需額外故事網站或音檔。
+function loadSpotify() {
+  const raw = document.getElementById("spotifyLink").value.trim();
+  const embed = spotifyEmbedUrl(raw);
+
+  if (!embed) {
+    alert("請貼上 open.spotify.com 的歌曲、專輯或播放清單分享連結。");
+    return;
+  }
+
+  document.getElementById("spotifyFrame").src = embed;
+  addActivity("載入 Spotify 播放器");
+}
+
+function openSpotify() {
+  const raw = document.getElementById("spotifyLink").value.trim();
+
+  if (raw && /^https:\/\/(open\.spotify\.com|spotify\.link)\//.test(raw)) {
+    window.open(raw, "_blank", "noopener");
+  } else {
+    window.open("https://open.spotify.com/", "_blank", "noopener");
+  }
+}
+
+/* 兒童故事：使用瀏覽器語音朗讀 */
 const stories = {
-  littleStar: { title: '小星星找朋友', text: '夜空中住著一顆小星星。每天晚上，他都努力發出亮光，卻總覺得自己很孤單。有一天，一朵雲飄過來，問他：你願意陪我照亮回家的路嗎？小星星開心地點點頭。他們一起照亮了森林、河流和小村莊。從那天起，小星星知道了，分享自己的光，就能遇見朋友。' },
-  braveRabbit: { title: '勇敢的小兔子', text: '森林裡住著一隻小兔子。一天，朋友的小球滾到了小溪另一邊。小兔子有點緊張，但他想起朋友需要幫忙，便找來長長的樹枝，和小松鼠一起把球勾了回來。朋友們開心地說謝謝。小兔子發現，勇敢不是什麼都不害怕，而是害怕時，仍願意想辦法幫助別人。' },
-  rainbowGarden: { title: '彩虹花園', text: '小熊在森林裡種了一座花園。花園裡有紅色、黃色和藍色的花，可是小熊覺得還少了些什麼。小兔子帶來種子，小鳥帶來清水，小鹿幫忙鬆土。大家一起照顧花園。雨後，天空出現一道彩虹，花園也開滿了五顏六色的花。小熊明白，大家一起分享和合作，就能創造美好的事情。' }
+  littleStar: {
+    title: "小星星找朋友",
+    text: "夜空中住著一顆小星星。每天晚上，他都努力發出亮光，卻總覺得自己很孤單。有一天，一朵雲飄過來，問他：你願意陪我照亮回家的路嗎？小星星開心地點點頭。他們一起照亮了森林、河流和小村莊。從那天起，小星星知道了，分享自己的光，就能遇見朋友。"
+  },
+
+  braveRabbit: {
+    title: "勇敢的小兔子",
+    text: "森林裡住著一隻小兔子。一天，朋友的小球滾到了小溪另一邊。小兔子有點緊張，但他想起朋友需要幫忙，便找來長長的樹枝，和小松鼠一起把球勾了回來。朋友們開心地說謝謝。小兔子發現，勇敢不是什麼都不害怕，而是害怕時，仍願意想辦法幫助別人。"
+  },
+
+  rainbowGarden: {
+    title: "彩虹花園",
+    text: "小熊在森林裡種了一座花園。花園裡有紅色、黃色和藍色的花，可是小熊覺得還少了些什麼。小兔子帶來種子，小鳥帶來清水，小鹿幫忙鬆土。大家一起照顧花園。雨後，天空出現一道彩虹，花園也開滿了五顏六色的花。小熊明白，大家一起分享和合作，就能創造美好的事情。"
+  }
 };
+
 function playStory(id) {
   const story = stories[id];
   if (!story) return;
-  if (!('speechSynthesis' in window)) { alert('目前瀏覽器不支援語音朗讀'); return; }
+
+  if (!("speechSynthesis" in window)) {
+    alert("目前瀏覽器不支援語音朗讀");
+    return;
+  }
+
   window.speechSynthesis.cancel();
+
   const utterance = new SpeechSynthesisUtterance(story.text);
-  utterance.lang = 'zh-TW';
+  utterance.lang = "zh-TW";
   utterance.rate = 0.9;
-  utterance.onend = () => { document.getElementById('storyStatus').textContent = '播放完成：' + story.title; };
-  utterance.onerror = () => { document.getElementById('storyStatus').textContent = '語音播放暫時無法使用'; };
+
+  utterance.onend = () => {
+    document.getElementById("storyStatus").textContent =
+      "播放完成：" + story.title;
+  };
+
+  utterance.onerror = () => {
+    document.getElementById("storyStatus").textContent =
+      "語音播放暫時無法使用";
+  };
+
   window.speechSynthesis.speak(utterance);
-  addActivity('播放兒童故事：' + story.title);
-  document.getElementById('storyStatus').textContent = '正在播放：' + story.title;
-}
-function pauseStory() {
-  if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
-    window.speechSynthesis.pause();
-    document.getElementById('storyStatus').textContent = '故事已暫停';
-  }
-}
-function resumeStory() {
-  if ('speechSynthesis' in window && window.speechSynthesis.paused) {
-    window.speechSynthesis.resume();
-    document.getElementById('storyStatus').textContent = '繼續播放故事';
-  }
-}
-function stopStory() {
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  document.getElementById('storyStatus').textContent = '故事已停止';
+
+  addActivity("播放兒童故事：" + story.title);
+
+  document.getElementById("storyStatus").textContent =
+    "正在播放：" + story.title;
 }
 
-function answerGame(correct) {
-  const status = document.getElementById('gameStatus');
-  if (correct) {
-    status.textContent = '答對了！REGO 透過共用骨架轉換不同載具。';
-    addActivity('完成 REGO 小挑戰');
-  } else {
-    status.textContent = '再想想看：REGO 的特色是讓同一套骨架轉換不同形式。';
+function pauseStory() {
+  if ("speechSynthesis" in window &&
+      window.speechSynthesis.speaking) {
+    window.speechSynthesis.pause();
+    document.getElementById("storyStatus").textContent =
+      "故事已暫停";
   }
 }
+
+function resumeStory() {
+  if ("speechSynthesis" in window &&
+      window.speechSynthesis.paused) {
+    window.speechSynthesis.resume();
+    document.getElementById("storyStatus").textContent =
+      "繼續播放故事";
+  }
+}
+
+function stopStory() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  document.getElementById("storyStatus").textContent =
+    "故事已停止";
+}
+
+/* REGO 互動遊戲 */
+function answerGame(correct) {
+  const status = document.getElementById("gameStatus");
+
+  if (correct) {
+    status.textContent =
+      "答對了！REGO 透過共用骨架轉換不同載具。";
+
+    addActivity("完成 REGO 小挑戰");
+  } else {
+    status.textContent =
+      "再想想看：REGO 的特色是讓同一套骨架轉換不同形式。";
+  }
+}
+
 function resetGame() {
-  document.getElementById('gameStatus').textContent = '選擇一個答案試試看！';
+  document.getElementById("gameStatus").textContent =
+    "選擇一個答案試試看！";
 }
+
+/* 個人設定：調整文字大小 */
 let textScale = 1;
+
 function changeTextSize(direction) {
-  textScale = Math.max(0.9, Math.min(1.2, textScale + direction * 0.05));
-  document.documentElement.style.fontSize = (16 * textScale) + 'px';
-  document.getElementById('settingsStatus').textContent = '目前文字大小：' + Math.round(textScale * 100) + '%';
+  textScale = Math.max(
+    0.9,
+    Math.min(1.2, textScale + direction * 0.05)
+  );
+
+  document.documentElement.style.fontSize =
+    (16 * textScale) + "px";
+
+  document.getElementById("settingsStatus").textContent =
+    "目前文字大小：" + Math.round(textScale * 100) + "%";
 }
+
 function resetTextSize() {
   textScale = 1;
-  document.documentElement.style.fontSize = '';
-  document.getElementById('settingsStatus').textContent = '已恢復預設文字大小';
+  document.documentElement.style.fontSize = "";
+
+  document.getElementById("settingsStatus").textContent =
+    "已恢復預設文字大小";
 }
+
+/* 初始化購物清單 */
+renderShoppingItems();
 
 </script>
 
